@@ -368,8 +368,9 @@ defmodule AshGrant.Check do
     # This handles all Ash expression operators, actor template resolution, and ^tenant() resolution
     actor = context[:actor]
     tenant = context[:tenant]
+    resource = context[:resource]
 
-    case Ash.Expr.eval(filter, record: record, actor: actor, tenant: tenant) do
+    case Ash.Expr.eval(filter, record: record, resource: resource, actor: actor, tenant: tenant) do
       {:ok, true} -> true
       {:ok, false} -> false
       {:ok, _other} -> true
